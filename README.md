@@ -1,11 +1,13 @@
 # For run this project in local 8081 port
 
+- sudo apt update
+- sudo apt install -y docker.io
+- sudo systemctl enable --now docker
 - sudo docker build -t personal-site:1.0 .
 - sudo docker images
-- sudo docker run -d \
-  --name my-website \
-  -p 8081:80 \
-  personal-site:1.0
+- sudo systemctl disable --now nginx
+- sudo docker rm my-website
+- sudo docker run -d --name my-website -p 80:80 personal-site:1.0
 
 - http://localhost:8081/
 
